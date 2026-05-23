@@ -24,7 +24,7 @@ const Dashboard = () => {
         setLoading(false)
       }
     }
-    void fetchApps()
+    fetchApps()
   }, [])
 
   const handleEdit = (app: App) => setEditingApp(app)
@@ -54,7 +54,7 @@ const Dashboard = () => {
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-8">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
         <div>
           <h1 className="text-2xl font-semibold text-[#0b1c30]">Dashboard</h1>
           <p className="text-sm text-[#777587] mt-1">

@@ -30,7 +30,7 @@ const Timeline = () => {
         setError(err instanceof Error ? err.message : 'Failed to load app')
       }
     }
-    void fetchApp()
+    fetchApp()
   }, [id])
 
   const loadScreenshots = useCallback(
@@ -51,7 +51,7 @@ const Timeline = () => {
   )
 
   useEffect(() => {
-    void loadScreenshots(1)
+    loadScreenshots(1)
   }, [loadScreenshots])
 
   const syncTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -68,7 +68,7 @@ const Timeline = () => {
       syncTimeoutRef.current = null
     }
     setSyncing(false)
-    void loadScreenshots(1)
+    loadScreenshots(1)
   })
 
   const handleSync = async () => {
@@ -86,7 +86,7 @@ const Timeline = () => {
   const loadMore = () => {
     const next = page + 1
     setPage(next)
-    void loadScreenshots(next)
+    loadScreenshots(next)
   }
 
   const hasMore = screenshots.length < total
@@ -103,7 +103,7 @@ const Timeline = () => {
         </Link>
 
         {app ? (
-          <div className="flex items-start justify-between gap-4">
+          <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
             <div>
               <h1 className="text-2xl font-semibold text-[#0b1c30]">{app.displayName}</h1>
               <div className="flex items-center gap-2 mt-1">
@@ -132,7 +132,7 @@ const Timeline = () => {
               </div>
               {app.notes && <p className="text-sm text-[#464555] mt-1">{app.notes}</p>}
             </div>
-            <div className="flex items-center gap-3 flex-shrink-0">
+            <div className="flex items-center gap-3 sm:flex-shrink-0">
               <span
                 className={`text-xs px-2.5 py-1 rounded-full font-medium ${
                   app.isActive ? 'bg-emerald-50 text-emerald-700' : 'bg-gray-100 text-gray-500'
